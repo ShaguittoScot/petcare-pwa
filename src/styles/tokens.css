@@ -1,0 +1,73 @@
+@theme {
+  /* Tipografía */
+  --font-sans:
+    'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Paleta Primaria: Confianza y Cuidado (Teal equilibrado) */
+  --color-primary-50: #f0fdfa;
+  --color-primary-100: #ccfbf1;
+  --color-primary-200: #99f6e4;
+  --color-primary-300: #5eead4;
+  --color-primary-400: #2dd4bf;
+  --color-primary-500: #14b8a6;
+  --color-primary-600: #0d9488;
+  --color-primary-700: #0f766e;
+  --color-primary-800: #115e59;
+  --color-primary-900: #134e4a;
+
+  /* Paleta Secundaria: Calidez y Cercanía (Coral cálido) */
+  --color-accent-50: #fff7ed;
+  --color-accent-100: #ffedd5;
+  --color-accent-200: #fed7aa;
+  --color-accent-300: #fdba74;
+  --color-accent-400: #fb923c;
+  --color-accent-500: #f97316;
+  --color-accent-600: #ea580c;
+  --color-accent-700: #c2410c;
+
+  /* Superficies y Neutros Cálidos */
+  --color-surface-canvas: #fafaf9;
+  --color-surface-card: #ffffff;
+  --color-surface-subtle: #f5f5f4;
+  --color-border-subtle: #e7e5e4;
+  --color-border-strong: #d6d3d1;
+
+  --color-ink-primary: #1c1917;
+  --color-ink-secondary: #57534e;
+  --color-ink-muted: #78716c;
+
+  /* Estados Semánticos (Contraste WCAG AA) */
+  --color-success-fg: #15803d;
+  --color-success-bg: #dcfce7;
+  --color-success-border: #bbf7d0;
+
+  --color-warning-fg: #b45309;
+  --color-warning-bg: #fef3c7;
+  --color-warning-border: #fde68a;
+
+  --color-danger-fg: #be123c;
+  --color-danger-bg: #ffe4e6;
+  --color-danger-border: #fecdd3;
+
+  --color-info-fg: #0369a1;
+  --color-info-bg: #e0f2fe;
+  --color-info-border: #bae6fd;
+
+  /* Radios */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+  --radius-pill: 9999px;
+
+  /* Elevaciones */
+  --shadow-card: 0 1px 3px 0 rgb(28 25 23 / 0.06), 0 1px 2px -1px rgb(28 25 23 / 0.04);
+  --shadow-elevated: 0 10px 25px -5px rgb(28 25 23 / 0.1), 0 4px 10px -6px rgb(28 25 23 / 0.06);
+  --shadow-focus: 0 0 0 3px rgb(13 148 136 / 0.28);
+}
+
+:root {
+  color-scheme: light;
+  --pc-touch-target-min: 44px;
+  --pc-container-max: 72rem;
+}

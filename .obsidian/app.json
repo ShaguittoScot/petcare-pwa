@@ -1,0 +1,7 @@
+{
+  "newFileLocation": "folder",
+  "newFileFolderPath": "docs",
+  "useMarkdownLinks": false,
+  "attachmentFolderPath": "docs/assets",
+  "userIgnoreFilters": ["node_modules/", "dist/", ".angular/", "coverage/", ".git/", ".vscode/"]
+}

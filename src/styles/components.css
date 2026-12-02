@@ -1,0 +1,72 @@
+@layer components {
+  /* Tipografía semántica */
+  .pc-title-lg {
+    @apply text-2xl sm:text-3xl font-bold tracking-tight text-ink-primary;
+  }
+
+  .pc-title-md {
+    @apply text-lg sm:text-xl font-semibold tracking-tight text-ink-primary;
+  }
+
+  .pc-subtitle {
+    @apply text-sm sm:text-base text-ink-secondary;
+  }
+
+  .pc-caption {
+    @apply text-xs font-medium text-ink-muted;
+  }
+
+  /* Contenedores y tarjetas */
+  .pc-card {
+    @apply bg-surface-card border border-border-subtle rounded-xl p-4 sm:p-6 shadow-[var(--shadow-card)];
+  }
+
+  .pc-card-interactive {
+    @apply bg-surface-card border border-border-subtle rounded-xl p-4 sm:p-6 shadow-[var(--shadow-card)] transition-all duration-150 hover:border-primary-300 hover:shadow-[var(--shadow-elevated)];
+  }
+
+  /* Botones accesibles (área táctil mínima 44px) */
+  .pc-btn {
+    @apply inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 rounded-lg text-sm font-semibold transition-colors duration-150 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:shadow-[var(--shadow-focus)];
+  }
+
+  .pc-btn-primary {
+    @apply bg-primary-600 text-white hover:bg-primary-700 active:bg-primary-800;
+  }
+
+  .pc-btn-accent {
+    @apply bg-accent-500 text-white hover:bg-accent-600 active:bg-accent-700;
+  }
+
+  .pc-btn-secondary {
+    @apply bg-surface-subtle text-ink-primary border border-border-subtle hover:bg-border-subtle;
+  }
+
+  .pc-btn-ghost {
+    @apply bg-transparent text-ink-secondary hover:bg-surface-subtle hover:text-ink-primary;
+  }
+
+  .pc-btn-danger {
+    @apply bg-danger-fg text-white hover:opacity-90;
+  }
+
+  /* Campos de formulario */
+  .pc-label {
+    @apply block text-sm font-medium text-ink-primary mb-1.5;
+  }
+
+  .pc-input {
+    @apply w-full min-h-[44px] px-3.5 py-2 rounded-lg bg-surface-card border border-border-strong text-sm text-ink-primary placeholder:text-ink-muted transition-colors focus:outline-none focus:border-primary-600 focus:shadow-[var(--shadow-focus)];
+  }
+}
+
+/* Integración visual para Angular CDK Dialog / Overlay */
+.pc-cdk-backdrop {
+  background-color: rgb(28 25 23 / 0.45);
+  backdrop-filter: blur(2px);
+}
+
+.pc-cdk-dialog-panel {
+  max-width: min(92vw, 28rem);
+  width: 100%;
+}

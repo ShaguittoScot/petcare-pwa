@@ -1,0 +1,7 @@
+dist/
+.angular/
+coverage/
+node_modules/
+package-lock.json
+PETCARE_FASE_0_AUDITORIA_ENTORNO.md
+PETCARE_FASE_0_2_ARQUITECTURA_TECNICA.md
