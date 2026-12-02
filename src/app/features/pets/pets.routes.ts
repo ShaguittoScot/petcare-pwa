@@ -6,46 +6,49 @@ export const PETS_ROUTES: Routes = [
     loadComponent: () => import('./pet-list.page').then((m) => m.PetListPageComponent),
   },
   {
-    path: 'new',
+    path: 'nueva',
     loadComponent: () => import('./pet-form.page').then((m) => m.PetFormPageComponent),
+  },
+  {
+    path: 'new',
+    redirectTo: 'nueva',
+    pathMatch: 'full',
   },
   {
     path: ':petId',
     loadComponent: () => import('./pet-detail.page').then((m) => m.PetDetailPageComponent),
   },
   {
-    path: ':petId/edit',
+    path: ':petId/editar',
     loadComponent: () => import('./pet-form.page').then((m) => m.PetFormPageComponent),
   },
   {
-    path: ':petId/history',
-    loadComponent: () =>
-      import('../medical-history/medical-history.page').then((m) => m.MedicalHistoryPageComponent),
+    path: ':petId/edit',
+    redirectTo: ':petId/editar',
+    pathMatch: 'full',
+  },
+  {
+    path: ':petId/salud',
+    loadChildren: () => import('../health/health.routes').then((m) => m.HEALTH_ROUTES),
   },
   {
     path: ':petId/vaccines',
-    loadComponent: () => import('../vaccines/vaccines.page').then((m) => m.VaccinesPageComponent),
+    redirectTo: ':petId/salud/vacunas',
+    pathMatch: 'full',
   },
   {
     path: ':petId/treatments',
-    loadComponent: () =>
-      import('../treatments/treatments.page').then((m) => m.TreatmentsPageComponent),
+    redirectTo: ':petId/salud/tratamientos',
+    pathMatch: 'full',
   },
   {
     path: ':petId/appointments',
-    loadComponent: () =>
-      import('../appointments/appointments.page').then((m) => m.AppointmentsPageComponent),
+    redirectTo: ':petId/salud/consultas',
+    pathMatch: 'full',
   },
   {
-    path: ':petId/feeding',
-    loadComponent: () => import('../feeding/feeding.page').then((m) => m.FeedingPageComponent),
-  },
-  {
-    path: ':petId/routines',
-    loadComponent: () => import('../routines/routines.page').then((m) => m.RoutinesPageComponent),
-  },
-  {
-    path: ':petId/weight',
-    loadComponent: () => import('../weight/weight.page').then((m) => m.WeightPageComponent),
+    path: ':petId/history',
+    redirectTo: ':petId/salud/consultas',
+    pathMatch: 'full',
   },
 ];

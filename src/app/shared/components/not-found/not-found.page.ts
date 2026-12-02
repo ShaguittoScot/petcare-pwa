@@ -18,7 +18,7 @@ import { EmptyStateComponent, PageHeaderComponent } from '../index';
       [description]="locale.t().pages.notFound.description"
     >
       <svg icon [lucideIcon]="notFoundIcon" [size]="24" [strokeWidth]="1.75"></svg>
-      <a actions routerLink="/dashboard" class="pc-btn pc-btn-primary">
+      <a actions routerLink="/inicio" class="pc-btn pc-btn-primary">
         <svg [lucideIcon]="backIcon" [size]="18" [strokeWidth]="2"></svg>
         <span>{{ locale.t().pages.notFound.backToDashboard }}</span>
       </a>

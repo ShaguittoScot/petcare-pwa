@@ -10,9 +10,8 @@ Base documental técnica y funcional de **PetCare**, aplicación web orientada a
 
 ## Estado actual del proyecto
 
-- **Fase actual:** **Fase 1 (Base Frontend) completada y validada** — arquitectura standalone en Angular 21, Tailwind CSS 4 + Angular CDK 21, iconografía `@lucide/angular`, calidad estática (ESLint + Prettier) y pruebas unitarias con cobertura Vitest V8 (`npm run validate` con código `0`).
-- **Alcance MVP oficial definido ([[ADR-004-Alcance-MVP]]):** 4 módulos principales (**Autenticación y cuenta**, **Mis mascotas**, **Salud**, **Recordatorios**) + vista resumen **Inicio**.
-- **Pendiente para fases posteriores:** Reorganización de los 12 _placeholders_ actuales hacia la estructura MVP, integración de Firebase (Auth, Firestore, Storage, App Check) y capacidades PWA (`@angular/pwa`, Service Worker, Manifest).
+- **Fase actual:** **Etapas 6A y 6B completadas** — Repositorio Git inicializado en `main` y estructura frontend reorganizada a los **4 módulos del MVP** (_Autenticación y cuenta_, _Mis mascotas_, _Salud_, _Recordatorios_) + vista resumen **Inicio** (`[[ADR-004-Alcance-MVP]]`), con rutas en español (`/inicio`, `/mascotas`, `/salud`, `/recordatorios`, `/cuenta`).
+- **Pendiente para fases posteriores:** Integración de Firebase (Auth, Firestore, Storage, App Check), guards reales y capacidades PWA (`@angular/pwa`, Service Worker, Manifest).
 
 ## Navegación por secciones
 
@@ -23,8 +22,8 @@ Base documental técnica y funcional de **PetCare**, aplicación web orientada a
 
 ### 02 · Arquitectura
 
-- [[Arquitectura-Frontend]] — Decisiones actuales y propuesta de reorganización a 4 módulos MVP.
-- [[Estructura-del-Proyecto]] — Árbol real actual y estructura simplificada propuesta para el MVP.
+- [[Arquitectura-Frontend]] — Decisiones implementadas, rutas MVP y redirecciones compatibles.
+- [[Estructura-del-Proyecto]] — Árbol real del repositorio tras la reorganización MVP.
 - Documentos base de Fase 0: [Auditoría del Entorno (Fase 0.1)](../../PETCARE_FASE_0_AUDITORIA_ENTORNO.md) · [Arquitectura Técnica (Fase 0.2)](../../PETCARE_FASE_0_2_ARQUITECTURA_TECNICA.md).
 
 ### 03 · Desarrollo

@@ -6,14 +6,13 @@ actualizado: 2026-12-02
 
 # Estructura del Proyecto
 
-Ubicación raíz del proyecto: `D:\Alpicaciones W\appweprogres\pet-care\`. Para entender el diseño de cada capa y la propuesta MVP, ver [[Arquitectura-Frontend]].
+Ubicación raíz del proyecto: `D:\Alpicaciones W\appweprogres\pet-care\`. Para entender el diseño de cada capa, ver [[Arquitectura-Frontend]].
 
-## Árbol real actual del repositorio (verificado)
-
-> Estado vigente en disco al cierre de la Fase 1. No se han eliminado ni movido las 12 _features_ _placeholder_.
+## Árbol real del repositorio (tras Etapa 6B)
 
 ```text
 pet-care/
+├── .git/                                  # Repositorio Git inicializado (rama main)
 ├── .obsidian/                             # Configuración mínima de Obsidian (sin plugins comunitarios)
 ├── .vscode/
 ├── docs/                                  # Vault documental en Markdown (ver [[PetCare-Inicio]])
@@ -36,23 +35,21 @@ pet-care/
 │   │   └── tokens.css
 │   ├── app/
 │   │   ├── core/i18n/                     # es.dictionary.ts, locale.service.ts, locale.service.spec.ts
-│   │   ├── features/                      # 12 placeholders actuales de Fase 1
-│   │   │   ├── appointments/
-│   │   │   ├── auth/
-│   │   │   ├── dashboard/
-│   │   │   ├── feeding/
-│   │   │   ├── medical-history/
-│   │   │   ├── pets/
-│   │   │   ├── reminders/
-│   │   │   ├── routines/
-│   │   │   ├── settings/
-│   │   │   ├── treatments/
-│   │   │   ├── vaccines/
-│   │   │   └── weight/
+│   │   ├── features/
+│   │   │   ├── account/                   # 1. Autenticación y cuenta (account, login, register, forgot-password)
+│   │   │   ├── health/                    # 3. Salud (health, vaccines, treatments, consultations, health.routes.ts)
+│   │   │   ├── home/                      # Vista resumen Inicio (home.page.ts)
+│   │   │   ├── pets/                      # 2. Mis mascotas (pet-list, pet-form, pet-detail, pets.routes.ts)
+│   │   │   ├── reminders/                 # 4. Recordatorios (reminders.page.ts)
+│   │   │   ├── feeding/                   # [Aplazado Post-MVP] Sin rutas activas
+│   │   │   ├── routines/                  # [Aplazado Post-MVP] Sin rutas activas
+│   │   │   └── weight/                    # [Aplazado Post-MVP] Sin rutas activas
 │   │   ├── layout/                        # app-shell, bottom-nav, side-nav, nav-items.ts
 │   │   ├── shared/components/             # confirm-dialog, empty-state, not-found, page-header, status-badge
 │   │   ├── app.config.ts
+│   │   ├── app.routes.spec.ts
 │   │   ├── app.routes.ts
+│   │   ├── app.spec.ts
 │   │   └── app.ts
 │   ├── index.html
 │   ├── main.ts
@@ -72,25 +69,4 @@ pet-care/
 ├── tsconfig.app.json
 ├── tsconfig.json
 └── tsconfig.spec.json
-```
-
-## Estructura simplificada propuesta para el MVP (pendiente de autorización)
-
-Al autorizarse la reorganización descrita en [[ADR-004-Alcance-MVP]], `src/app/` quedaría simplificada a los **4 módulos del MVP + vista Inicio**:
-
-```text
-src/app/
-├── core/
-│   ├── i18n/                              # Diccionario español y LocaleService
-│   ├── firebase/                          # (Fase 2) Configuración modular Firebase
-│   └── guards/                            # (Fase 2) Guards reales de Firebase Auth
-├── shared/
-│   └── components/                        # StatusBadge, PageHeader, EmptyState, ConfirmDialog, NotFound
-├── layout/                                # AppShell, SideNav, BottomNav, nav-items.ts
-└── features/
-    ├── account/                           # 1. Autenticación y cuenta (login, registro, perfil básico)
-    ├── home/                              # Vista resumen Inicio/Dashboard (mascotas, salud y recordatorios)
-    ├── pets/                              # 2. Mis mascotas (CRUD, ficha general, foto)
-    ├── health/                            # 3. Salud (vacunas, tratamientos/medicamentos, historial de consultas)
-    └── reminders/                         # 4. Recordatorios (vacunas, tratamientos, consultas; pendientes/completados)
 ```

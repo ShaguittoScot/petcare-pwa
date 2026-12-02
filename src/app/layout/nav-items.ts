@@ -3,8 +3,8 @@ import {
   LucideHouse,
   LucideIcon,
   LucidePawPrint,
-  LucideSettings,
   LucideStethoscope,
+  LucideUser,
 } from '@lucide/angular';
 import { PetCareDictionary } from '../core/i18n/es.dictionary';
 
@@ -19,9 +19,9 @@ export interface NavItem {
 }
 
 export const PRIMARY_NAV_ITEMS: readonly NavItem[] = [
-  { id: 'dashboard', labelKey: 'dashboard', route: '/dashboard', icon: LucideHouse, exact: true },
-  { id: 'pets', labelKey: 'pets', route: '/pets', icon: LucidePawPrint },
-  { id: 'reminders', labelKey: 'reminders', route: '/reminders', icon: LucideCalendar },
-  { id: 'appointments', labelKey: 'appointments', route: '/appointments', icon: LucideStethoscope },
-  { id: 'settings', labelKey: 'settings', route: '/settings', icon: LucideSettings },
+  { id: 'home', labelKey: 'home', route: '/inicio', icon: LucideHouse, exact: true },
+  { id: 'pets', labelKey: 'pets', route: '/mascotas', icon: LucidePawPrint },
+  { id: 'health', labelKey: 'health', route: '/salud', icon: LucideStethoscope },
+  { id: 'reminders', labelKey: 'reminders', route: '/recordatorios', icon: LucideCalendar },
+  { id: 'account', labelKey: 'account', route: '/cuenta', icon: LucideUser },
 ] as const;

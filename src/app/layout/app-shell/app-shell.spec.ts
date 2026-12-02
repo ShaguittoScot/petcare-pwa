@@ -6,7 +6,7 @@ import { LocaleService } from '../../core/i18n/locale.service';
 import { PRIMARY_NAV_ITEMS } from '../nav-items';
 import { AppShellComponent } from './app-shell.component';
 
-describe('AppShellComponent & Accessibility (Etapa 3 y 4B)', () => {
+describe('AppShellComponent & Accessibility (Etapa 3, 4B y 6B)', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [AppShellComponent],
@@ -18,7 +18,7 @@ describe('AppShellComponent & Accessibility (Etapa 3 y 4B)', () => {
     const locale = TestBed.inject(LocaleService);
     expect(locale.locale()).toBe('es');
     expect(locale.t().app.name).toBe('PetCare');
-    expect(locale.t().nav.dashboard).toBe('Inicio');
+    expect(locale.t().nav.home).toBe('Inicio');
   });
 
   it('AppShellComponent renders semantic landmarks and accessible navigation links', () => {
@@ -42,21 +42,21 @@ describe('AppShellComponent & Accessibility (Etapa 3 y 4B)', () => {
     }
   });
 
-  it('updates routerLinkActive state when navigating between Dashboard and Pets', async () => {
-    const harness = await RouterTestingHarness.create('/dashboard');
+  it('updates routerLinkActive state when navigating between Inicio and Mascotas', async () => {
+    const harness = await RouterTestingHarness.create('/inicio');
     await harness.fixture.whenStable();
 
     const rootEl = harness.fixture.nativeElement as HTMLElement;
-    const dashboardLink = rootEl.querySelector('aside a[href="/dashboard"]') as HTMLAnchorElement;
-    const petsLink = rootEl.querySelector('aside a[href="/pets"]') as HTMLAnchorElement;
+    const homeLink = rootEl.querySelector('aside a[href="/inicio"]') as HTMLAnchorElement;
+    const petsLink = rootEl.querySelector('aside a[href="/mascotas"]') as HTMLAnchorElement;
 
-    expect(dashboardLink.classList.contains('bg-primary-50')).toBe(true);
+    expect(homeLink.classList.contains('bg-primary-50')).toBe(true);
     expect(petsLink.classList.contains('bg-primary-50')).toBe(false);
 
     petsLink.click();
     await harness.fixture.whenStable();
 
-    expect(dashboardLink.classList.contains('bg-primary-50')).toBe(false);
+    expect(homeLink.classList.contains('bg-primary-50')).toBe(false);
     expect(petsLink.classList.contains('bg-primary-50')).toBe(true);
   });
 });

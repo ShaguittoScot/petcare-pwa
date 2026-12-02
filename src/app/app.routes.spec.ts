@@ -5,104 +5,117 @@ import { RouterTestingHarness } from '@angular/router/testing';
 import { routes } from './app.routes';
 import { PetDetailPageComponent } from './features/pets/pet-detail.page';
 
-describe('App Routes & 404 Handling (Etapa 3 y 4B)', () => {
+describe('App Routes & MVP Navigation (Etapa 6B)', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       providers: [provideRouter(routes, withComponentInputBinding())],
     }).compileComponents();
   });
 
-  it('redirects root path "" to /dashboard', async () => {
+  it('redirects root path "" to /inicio', async () => {
     const harness = await RouterTestingHarness.create('/');
     const router = TestBed.inject(Router);
 
-    expect(router.url).toBe('/dashboard');
-    expect(harness.routeNativeElement?.querySelector('pc-dashboard-page')).toBeTruthy();
+    expect(router.url).toBe('/inicio');
+    expect(harness.routeNativeElement?.querySelector('pc-home-page')).toBeTruthy();
   });
 
-  it('renders NotFoundPageComponent inside AppShell for unknown URLs', async () => {
+  it('renders NotFoundPageComponent inside AppShell for unknown URLs and returns to /inicio', async () => {
     const harness = await RouterTestingHarness.create('/ruta-que-no-existe');
+    const router = TestBed.inject(Router);
     const content = harness.routeNativeElement?.textContent ?? '';
 
     expect(harness.routeNativeElement?.querySelector('pc-not-found-page')).toBeTruthy();
     expect(harness.routeNativeElement?.querySelectorAll('pc-not-found-page svg').length).toBe(2);
     expect(content).toContain('Página no encontrada');
-    expect(content).toContain('Volver al inicio');
-  });
-
-  it('navigates back to /dashboard when clicking the return link on 404 page', async () => {
-    const harness = await RouterTestingHarness.create('/no-existe');
-    const router = TestBed.inject(Router);
 
     const backLink = harness.routeNativeElement?.querySelector(
-      'pc-not-found-page a[href="/dashboard"]',
+      'pc-not-found-page a[href="/inicio"]',
     ) as HTMLAnchorElement | null;
     expect(backLink).toBeTruthy();
 
     backLink!.click();
     await harness.fixture.whenStable();
 
-    expect(router.url).toBe('/dashboard');
-    expect(harness.routeNativeElement?.querySelector('pc-dashboard-page')).toBeTruthy();
+    expect(router.url).toBe('/inicio');
+    expect(harness.routeNativeElement?.querySelector('pc-home-page')).toBeTruthy();
   });
 
-  it('renders auth routes lazily outside AppShell', async () => {
-    const harness = await RouterTestingHarness.create('/auth/login');
+  it('renders account auth routes outside AppShell and profile route inside AppShell', async () => {
+    const harness = await RouterTestingHarness.create('/cuenta/acceso');
     expect(harness.fixture.nativeElement.querySelector('pc-login-page')).toBeTruthy();
 
-    await harness.navigateByUrl('/auth/register');
+    await harness.navigateByUrl('/cuenta/registro');
     expect(harness.fixture.nativeElement.querySelector('pc-register-page')).toBeTruthy();
 
-    await harness.navigateByUrl('/auth/forgot-password');
+    await harness.navigateByUrl('/cuenta/recuperar');
     expect(harness.fixture.nativeElement.querySelector('pc-forgot-password-page')).toBeTruthy();
+
+    await harness.navigateByUrl('/cuenta');
+    expect(harness.routeNativeElement?.querySelector('pc-account-page')).toBeTruthy();
   });
 
-  it('renders pets and clinical sub-feature routes with petId input binding', async () => {
-    const harness = await RouterTestingHarness.create('/pets');
+  it('renders pets routes and binds petId on PetDetailPageComponent', async () => {
+    const harness = await RouterTestingHarness.create('/mascotas');
     expect(harness.routeNativeElement?.querySelector('pc-pet-list-page')).toBeTruthy();
 
-    await harness.navigateByUrl('/pets/new');
+    await harness.navigateByUrl('/mascotas/nueva');
     expect(harness.routeNativeElement?.textContent).toContain('Nueva mascota');
 
-    await harness.navigateByUrl('/pets/pet-123');
+    await harness.navigateByUrl('/mascotas/pet-123');
     expect(harness.routeNativeElement?.querySelector('pc-pet-detail-page')).toBeTruthy();
     const detailInstance = harness.fixture.debugElement.query(By.directive(PetDetailPageComponent))
       ?.componentInstance as PetDetailPageComponent | undefined;
     expect(detailInstance?.petId()).toBe('pet-123');
 
-    await harness.navigateByUrl('/pets/pet-123/edit');
+    await harness.navigateByUrl('/mascotas/pet-123/editar');
     expect(harness.routeNativeElement?.textContent).toContain('Editar mascota');
-
-    await harness.navigateByUrl('/pets/pet-123/history');
-    expect(harness.routeNativeElement?.querySelector('pc-medical-history-page')).toBeTruthy();
-
-    await harness.navigateByUrl('/pets/pet-123/vaccines');
-    expect(harness.routeNativeElement?.querySelector('pc-vaccines-page')).toBeTruthy();
-
-    await harness.navigateByUrl('/pets/pet-123/treatments');
-    expect(harness.routeNativeElement?.querySelector('pc-treatments-page')).toBeTruthy();
-
-    await harness.navigateByUrl('/pets/pet-123/appointments');
-    expect(harness.routeNativeElement?.querySelector('pc-appointments-page')).toBeTruthy();
-
-    await harness.navigateByUrl('/pets/pet-123/feeding');
-    expect(harness.routeNativeElement?.querySelector('pc-feeding-page')).toBeTruthy();
-
-    await harness.navigateByUrl('/pets/pet-123/routines');
-    expect(harness.routeNativeElement?.querySelector('pc-routines-page')).toBeTruthy();
-
-    await harness.navigateByUrl('/pets/pet-123/weight');
-    expect(harness.routeNativeElement?.querySelector('pc-weight-page')).toBeTruthy();
   });
 
-  it('renders global routes inside AppShell', async () => {
-    const harness = await RouterTestingHarness.create('/appointments');
-    expect(harness.routeNativeElement?.querySelector('pc-appointments-page')).toBeTruthy();
+  it('renders health and reminders routes inside AppShell', async () => {
+    const harness = await RouterTestingHarness.create('/salud');
+    expect(harness.routeNativeElement?.querySelector('pc-health-page')).toBeTruthy();
+
+    await harness.navigateByUrl('/salud/vacunas');
+    expect(harness.routeNativeElement?.querySelector('pc-vaccines-page')).toBeTruthy();
+
+    await harness.navigateByUrl('/salud/tratamientos');
+    expect(harness.routeNativeElement?.querySelector('pc-treatments-page')).toBeTruthy();
+
+    await harness.navigateByUrl('/salud/consultas');
+    expect(harness.routeNativeElement?.querySelector('pc-consultations-page')).toBeTruthy();
+
+    await harness.navigateByUrl('/mascotas/pet-123/salud/vacunas');
+    expect(harness.routeNativeElement?.querySelector('pc-vaccines-page')).toBeTruthy();
+
+    await harness.navigateByUrl('/recordatorios');
+    expect(harness.routeNativeElement?.querySelector('pc-reminders-page')).toBeTruthy();
+  });
+
+  it('supports compatible redirects from legacy routes and blocks deferred post-MVP routes via 404', async () => {
+    const harness = await RouterTestingHarness.create('/dashboard');
+    const router = TestBed.inject(Router);
+    expect(router.url).toBe('/inicio');
+
+    await harness.navigateByUrl('/appointments');
+    expect(router.url).toBe('/salud/consultas');
 
     await harness.navigateByUrl('/reminders');
-    expect(harness.routeNativeElement?.querySelector('pc-reminders-page')).toBeTruthy();
+    expect(router.url).toBe('/recordatorios');
 
     await harness.navigateByUrl('/settings');
-    expect(harness.routeNativeElement?.querySelector('pc-settings-page')).toBeTruthy();
+    expect(router.url).toBe('/cuenta');
+
+    await harness.navigateByUrl('/auth/login');
+    expect(router.url).toBe('/cuenta/acceso');
+
+    await harness.navigateByUrl('/mascotas/pet-123/feeding');
+    expect(harness.routeNativeElement?.querySelector('pc-not-found-page')).toBeTruthy();
+
+    await harness.navigateByUrl('/mascotas/pet-123/routines');
+    expect(harness.routeNativeElement?.querySelector('pc-not-found-page')).toBeTruthy();
+
+    await harness.navigateByUrl('/mascotas/pet-123/weight');
+    expect(harness.routeNativeElement?.querySelector('pc-not-found-page')).toBeTruthy();
   });
 });
