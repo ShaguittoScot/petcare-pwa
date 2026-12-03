@@ -1,14 +1,31 @@
+import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
+import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { provideRouter, Router, withComponentInputBinding } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { routes } from './app.routes';
+import { AuthService } from './core/auth/auth.service';
 import { PetDetailPageComponent } from './features/pets/pet-detail.page';
 
-describe('App Routes & MVP Navigation (Etapa 6B)', () => {
+describe('App Routes & MVP Navigation (Etapa 6B y Fase 9)', () => {
+  const isAuthenticatedSignal = signal(true);
+
   beforeEach(async () => {
+    isAuthenticatedSignal.set(true);
     await TestBed.configureTestingModule({
-      providers: [provideRouter(routes, withComponentInputBinding())],
+      providers: [
+        provideNoopAnimations(),
+        provideRouter(routes, withComponentInputBinding()),
+        {
+          provide: AuthService,
+          useValue: {
+            user: signal(null),
+            isAuthenticated: isAuthenticatedSignal,
+            waitForAuthReady: async () => undefined,
+          },
+        },
+      ],
     }).compileComponents();
   });
 
@@ -41,7 +58,8 @@ describe('App Routes & MVP Navigation (Etapa 6B)', () => {
     expect(harness.routeNativeElement?.querySelector('pc-home-page')).toBeTruthy();
   });
 
-  it('renders account auth routes outside AppShell and profile route inside AppShell', async () => {
+  it('renders account auth routes when unauthenticated and protects /cuenta when authenticated', async () => {
+    isAuthenticatedSignal.set(false);
     const harness = await RouterTestingHarness.create('/cuenta/acceso');
     expect(harness.fixture.nativeElement.querySelector('pc-login-page')).toBeTruthy();
 
@@ -50,6 +68,13 @@ describe('App Routes & MVP Navigation (Etapa 6B)', () => {
 
     await harness.navigateByUrl('/cuenta/recuperar');
     expect(harness.fixture.nativeElement.querySelector('pc-forgot-password-page')).toBeTruthy();
+
+    await harness.navigateByUrl('/mascotas');
+    expect(TestBed.inject(Router).url).toBe('/cuenta/acceso?redirectTo=%2Fmascotas');
+
+    isAuthenticatedSignal.set(true);
+    await harness.navigateByUrl('/cuenta/registro');
+    expect(TestBed.inject(Router).url).toBe('/inicio');
 
     await harness.navigateByUrl('/cuenta');
     expect(harness.routeNativeElement?.querySelector('pc-account-page')).toBeTruthy();
@@ -106,8 +131,10 @@ describe('App Routes & MVP Navigation (Etapa 6B)', () => {
     await harness.navigateByUrl('/settings');
     expect(router.url).toBe('/cuenta');
 
+    isAuthenticatedSignal.set(false);
     await harness.navigateByUrl('/auth/login');
     expect(router.url).toBe('/cuenta/acceso');
+    isAuthenticatedSignal.set(true);
 
     await harness.navigateByUrl('/mascotas/pet-123/feeding');
     expect(harness.routeNativeElement?.querySelector('pc-not-found-page')).toBeTruthy();
