@@ -21,12 +21,7 @@ yarn-error.log
 *.sublime-workspace
 
 # Visual Studio Code
-.vscode/*
-!.vscode/settings.json
-!.vscode/tasks.json
-!.vscode/launch.json
-!.vscode/extensions.json
-!.vscode/mcp.json
+.vscode/
 .history/*
 
 # Miscellaneous
@@ -54,10 +49,10 @@ Thumbs.db
 firebase-debug.log
 firestore-debug.log
 
-# Obsidian personal workspace & cache
-.obsidian/workspace.json
-.obsidian/workspace-mobile.json
-.obsidian/workspaces.json
-.obsidian/cache
+# Obsidian & internal project documentation
+.obsidian/
+/docs/
+/PETCARE_FASE_0_AUDITORIA_ENTORNO.md
+/PETCARE_FASE_0_2_ARQUITECTURA_TECNICA.md
 
 
