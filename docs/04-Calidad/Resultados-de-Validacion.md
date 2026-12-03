@@ -8,6 +8,62 @@ actualizado: 2026-12-02
 
 Registro exclusivo de ejecuciones reales verificadas sobre el repositorio.
 
+## 2026-12-02 — Cierre de Fase 12 (Inicio / Dashboard)
+
+- **Alcance:** Vista resumen `HomePageComponent` conectada a `PetService`, `HealthService` y `RemindersService` con mascotas activas, recordatorios próximos/vencidos, tratamientos activos, actividad reciente de salud y accesos rápidos.
+
+| Verificación              | Comando                |   Resultado   | Detalle observado                                                              |
+| :------------------------ | :--------------------- | :-----------: | :----------------------------------------------------------------------------- |
+| **Árbol de dependencias** | `npm ls --depth=0`     | ✅ Código `0` | Sin dependencias faltantes, inválidas ni incompatibles.                        |
+| **Formato Prettier**      | `npm run format:check` | ✅ Código `0` | _"All matched files use Prettier code style!"_                                 |
+| **Lint ESLint**           | `npm run lint`         | ✅ Código `0` | _"All files pass linting."_                                                    |
+| **Pruebas unitarias**     | `npm run test:ci`      | ✅ Código `0` | **17 archivos pasados, 64 pruebas pasadas**.                                   |
+| **Reglas Firestore**      | `npm run test:rules`   | ✅ Código `0` | `ALL_FIRESTORE_RULES_TESTS_PASSED (90 assertions)` en Firebase Emulator Suite. |
+| **Build de producción**   | `npm run build`        | ✅ Código `0` | Salida en `dist/petcare` (`1.12 MB` inicial / `272.38 kB` transferido).        |
+| **Validación integral**   | `npm run validate`     | ✅ Código `0` | Secuencia `format:check && lint && test:ci && build` completada sin errores.   |
+
+## 2026-12-02 — Cierre de Fase 11 (Módulo Recordatorios)
+
+- **Alcance:** Proyección no redundante desde Salud (vacunas con `nextDoseOn` y tratamientos) junto con recordatorios programados en `users/{uid}/reminders/{reminderId}`, filtros Próximos/Pendientes/Completados, marcado como completado, historial y reglas estrictas en Firestore.
+
+| Verificación              | Comando                |   Resultado   | Detalle observado                                                              |
+| :------------------------ | :--------------------- | :-----------: | :----------------------------------------------------------------------------- |
+| **Árbol de dependencias** | `npm ls --depth=0`     | ✅ Código `0` | Sin dependencias faltantes, inválidas ni incompatibles.                        |
+| **Formato Prettier**      | `npm run format:check` | ✅ Código `0` | _"All matched files use Prettier code style!"_                                 |
+| **Lint ESLint**           | `npm run lint`         | ✅ Código `0` | _"All files pass linting."_                                                    |
+| **Pruebas unitarias**     | `npm run test:ci`      | ✅ Código `0` | **16 archivos pasados, 60 pruebas pasadas**.                                   |
+| **Reglas Firestore**      | `npm run test:rules`   | ✅ Código `0` | `ALL_FIRESTORE_RULES_TESTS_PASSED (90 assertions)` en Firebase Emulator Suite. |
+| **Build de producción**   | `npm run build`        | ✅ Código `0` | Salida en `dist/petcare` (`1.12 MB` inicial / `273.73 kB` transferido).        |
+| **Validación integral**   | `npm run validate`     | ✅ Código `0` | Secuencia `format:check && lint && test:ci && build` completada sin errores.   |
+
+## 2026-12-02 — Cierre de Fase 10 (Módulo Salud de las mascotas)
+
+- **Alcance:** Implementación de `HealthService` y modelos para vacunas, tratamientos y consultas bajo `users/{uid}/pets/{petId}/`, integración en `PetDetailPageComponent` y vistas `/salud/*`, validación estricta en `firestore.rules` y pruebas en Emulator Suite.
+
+| Verificación              | Comando                |   Resultado   | Detalle observado                                                              |
+| :------------------------ | :--------------------- | :-----------: | :----------------------------------------------------------------------------- |
+| **Árbol de dependencias** | `npm ls --depth=0`     | ✅ Código `0` | Sin dependencias faltantes, inválidas ni incompatibles.                        |
+| **Formato Prettier**      | `npm run format:check` | ✅ Código `0` | _"All matched files use Prettier code style!"_                                 |
+| **Lint ESLint**           | `npm run lint`         | ✅ Código `0` | _"All files pass linting."_                                                    |
+| **Pruebas unitarias**     | `npm run test:ci`      | ✅ Código `0` | **14 archivos pasados, 54 pruebas pasadas**.                                   |
+| **Reglas Firestore**      | `npm run test:rules`   | ✅ Código `0` | `ALL_FIRESTORE_RULES_TESTS_PASSED (78 assertions)` en Firebase Emulator Suite. |
+| **Build de producción**   | `npm run build`        | ✅ Código `0` | Salida en `dist/petcare` (`1.12 MB` inicial / `273.45 kB` transferido).        |
+| **Validación integral**   | `npm run validate`     | ✅ Código `0` | Secuencia `format:check && lint && test:ci && build` completada sin errores.   |
+
+## 2026-12-02 — Cierre de Fase 9 (Cuenta y autenticación funcional)
+
+- **Alcance:** Implementación de login, registro (con rollback en Auth si falla la escritura en Firestore), recuperación de contraseña, perfil básico (`UserProfileService`), guards funcionales (`authGuard`, `publicOnlyGuard`) y reglas estrictas para `users/{uid}`.
+
+| Verificación              | Comando                |   Resultado   | Detalle observado                                                              |
+| :------------------------ | :--------------------- | :-----------: | :----------------------------------------------------------------------------- |
+| **Árbol de dependencias** | `npm ls --depth=0`     | ✅ Código `0` | Sin dependencias faltantes, inválidas ni incompatibles.                        |
+| **Formato Prettier**      | `npm run format:check` | ✅ Código `0` | _"All matched files use Prettier code style!"_                                 |
+| **Lint ESLint**           | `npm run lint`         | ✅ Código `0` | _"All files pass linting."_                                                    |
+| **Pruebas unitarias**     | `npm run test:ci`      | ✅ Código `0` | **12 archivos pasados, 44 pruebas pasadas**.                                   |
+| **Reglas Firestore**      | `npm run test:rules`   | ✅ Código `0` | `ALL_FIRESTORE_RULES_TESTS_PASSED (21 assertions)` en Firebase Emulator Suite. |
+| **Build de producción**   | `npm run build`        | ✅ Código `0` | Salida en `dist/petcare` (`1.10 MB` inicial / `272.31 kB` transferido).        |
+| **Validación integral**   | `npm run validate`     | ✅ Código `0` | Secuencia `format:check && lint && test:ci && build` completada sin errores.   |
+
 ## 2026-12-02 — Cierre de Subetapa 4C (Validación integral)
 
 - **Alcance:** Suite completa tras incorporar el script `validate` en [package.json](../../package.json) y ampliar pruebas de profundidad en Subetapa 4B.

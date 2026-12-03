@@ -18,10 +18,12 @@ Fuente única de verdad de los scripts definidos en [package.json](../../package
 | `npm test`              | `ng test`                                                                  | Ejecuta Vitest en modo interactivo (_watch_).                                                              |
 | `npm run test:ci`       | `ng test --watch=false`                                                    | Ejecuta toda la suite de Vitest una sola vez.                                                              |
 | `npm run test:coverage` | `ng test --watch=false --coverage`                                         | Ejecuta pruebas unitarias y valida umbrales de cobertura V8.                                               |
+| `npm run test:rules`    | `npx firebase-tools emulators:exec --only firestore ...`                   | Ejecuta pruebas de seguridad de `firestore.rules` en el emulador local.                                    |
 | `npm run lint`          | `ng lint`                                                                  | Ejecuta ESLint (`angular-eslint`) sobre `src/**/*.ts` y `src/**/*.html`.                                   |
 | `npm run lint:fix`      | `ng lint --fix`                                                            | Aplica correcciones automáticas de ESLint cuando es posible.                                               |
 | `npm run format`        | `prettier --write .`                                                       | Formatea el repositorio según [.prettierrc](../../.prettierrc) y [.prettierignore](../../.prettierignore). |
 | `npm run format:check`  | `prettier --check .`                                                       | Verifica que todos los archivos cumplan el formato Prettier.                                               |
+| `npm run emulators`     | `npx firebase-tools emulators:start --project demo-petcare`                | Inicia Auth, Firestore y Storage Emulators locales.                                                        |
 | `npm run validate`      | `npm run format:check && npm run lint && npm run test:ci && npm run build` | Compuerta integral previa a cualquier integración.                                                         |
 | `npm run ng`            | `ng`                                                                       | Acceso directo al CLI local de Angular.                                                                    |
 

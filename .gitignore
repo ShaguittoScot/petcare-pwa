@@ -44,6 +44,7 @@ __screenshots__/
 Thumbs.db
 
 # Environment & local secrets
+/src/environments/firebase.credentials.ts
 .env
 .env.*
 !.env.example

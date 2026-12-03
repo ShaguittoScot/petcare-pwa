@@ -2,7 +2,7 @@
 
 Aplicación web para la gestión integral de mascotas (ficha clínica, vacunas, tratamientos, consultas veterinarias, alimentación, rutinas, peso y recordatorios).
 
-> **Estado actual:** Base frontend (Fase 1) completada con páginas _placeholder_, calidad estática y pruebas unitarias. La integración con Firebase y capacidades PWA se encuentra pendiente para fases posteriores.
+> **Estado actual:** MVP funcional implementado (Cuenta, Mis mascotas, Salud, Recordatorios, Inicio/Dashboard), PWA instalable con soporte offline (`@angular/service-worker` + persistencia local Firestore), animaciones Angular y cliente FCM en plan Spark.
 
 ## Tecnologías principales
 
@@ -22,6 +22,11 @@ Aplicación web para la gestión integral de mascotas (ficha clínica, vacunas, 
 ```bash
 npm install
 ```
+
+## Configuración de Firebase
+
+1. Copia `src/environments/firebase.credentials.example.ts` como `src/environments/firebase.credentials.ts` y completa los valores de tu aplicación web en Firebase Console (este archivo está ignorado por Git para proteger tus credenciales).
+2. _(Opcional para notificaciones Push)_ Configura tu clave pública VAPID en `src/environments/firebase.vapid.ts`.
 
 ## Ejecución en desarrollo
 
